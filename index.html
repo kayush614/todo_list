@@ -52,7 +52,7 @@
         }
 
         /* Container Card */
-        .todo-card {
+        body > div {
             position: relative;
             z-index: 10;
             width: 100%;
@@ -63,7 +63,7 @@
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 24px;
-            box-shadow:
+            box-shadow: 
                 0 4px 6px -1px rgba(0, 0, 0, 0.1),
                 0 20px 25px -5px rgba(0, 0, 0, 0.2),
                 0 0 40px rgba(99, 102, 241, 0.05);
@@ -73,7 +73,7 @@
         }
 
         /* Dynamic Title via CSS */
-        .todo-card::before {
+        body > div::before {
             content: "Task List";
             grid-column: 1 / -1;
             font-size: 1.75rem;
@@ -194,7 +194,6 @@
                 opacity: 0;
                 transform: translateY(8px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -242,13 +241,8 @@
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
@@ -279,7 +273,7 @@
             newTask = (document.createElement('li'));
             newTask.textContent = value;
             listRef.append(newTask);
-            document.getElementById("input").value = '';
+            document.getElementById("input").value = null;
 
 
         }
